@@ -12,10 +12,7 @@ import (
 // workspace argument names, else the connection's default. The handler reads
 // that actor through t.actor.
 func addTool[In, Out any](server *mcp.Server, t tools, tool *mcp.Tool, handler mcp.ToolHandlerFor[In, Out]) {
-	schema, err := jsonschema.For[In](nil)
-	if err != nil {
-		panic(err)
-	}
+	schema := inputSchema[In]()
 	if schema.Properties == nil {
 		schema.Properties = map[string]*jsonschema.Schema{}
 	}
@@ -41,6 +38,9 @@ func addTool[In, Out any](server *mcp.Server, t tools, tool *mcp.Tool, handler m
 // addUnscopedTool registers a tool without the workspace argument: it acts
 // across the person's workspaces, or in the default one as the app does.
 func addUnscopedTool[In, Out any](server *mcp.Server, tool *mcp.Tool, handler mcp.ToolHandlerFor[In, Out]) {
+	if tool.InputSchema == nil {
+		tool.InputSchema = inputSchema[In]()
+	}
 	if tool.Meta == nil {
 		tool.Meta = mcp.Meta{}
 	}

@@ -5,6 +5,7 @@
 - Store product IDs and references as text. Preserve existing ID strings and links; generate shortuuids only for new records. Security tokens still use cryptographically secure token generation.
 - Write self-documenting code. Add comments only to explain non-obvious behavior, constraints or reasons the code cannot express; omit comments that narrate the code.
 - Keep implementations and JSON minimal; every line and field must earn its place. Prefer correcting contracts and deleting duplication over adding branches or layers.
+- Publish strict Antigravity/Google-compatible MCP tool inputs: use one concrete type per schema node, declare array items, and express optional fields through the containing object's required list instead of nullable type unions. Keep documented clearing operations explicit and verify the registered tools/list schemas and tools/call behaviour.
 
 ## Jaz design language
 
