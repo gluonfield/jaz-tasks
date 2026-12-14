@@ -18,7 +18,7 @@
           "Interactive"
         ],
         "defaultPrompt": "Show my issues and help me plan the next week.",
-        "logo": "./assets/icon.svg",
+        "logo": "./assets/logo.svg",
         "composerIcon": "./assets/icon.svg"
       }
     }
